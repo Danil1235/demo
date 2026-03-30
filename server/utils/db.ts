@@ -2,7 +2,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../../prisma/generated/client';
 
 const prismaClientSingleton = () => {
-	const pool = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
+	const pool = new PrismaPg({ connectionString: `postgres://${process.env.POSTGRES_USER}:${process.env.POSTGRES_PASSWORD}@localhost:5432/${process.env.POSTGRES_DB}`, });
 	return new PrismaClient({ adapter: pool });
 };
 
